@@ -1,0 +1,7 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpunit.result.cache
+/tests/js/node_modules/
+/tests/js/package-lock.json
+/examples/search-index.json
