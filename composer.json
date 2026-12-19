@@ -1,0 +1,37 @@
+{
+    "name": "abdulmoueed6alvi/minisearch",
+    "description": "Tiny in-memory full-text search for PHP with prefix search, fuzzy match, boosting and BM25+ ranking. A port of MiniSearch whose JSON indexes load in the browser.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["search", "full-text search", "fuzzy search", "prefix search", "autocomplete", "minisearch", "bm25", "static site", "search index"],
+    "homepage": "https://github.com/Abdulmoueed6Alvi/php-minisearch",
+    "authors": [
+        {
+            "name": "Abdul Moueed Alvi",
+            "homepage": "https://github.com/Abdulmoueed6Alvi"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MiniSearch\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MiniSearch\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
