@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Search an index built in PHP</title>
+<input id="q" placeholder="Search…" autofocus>
+<ul id="results"></ul>
+<script type="module">
+  import MiniSearch from 'https://cdn.jsdelivr.net/npm/minisearch@7.2.0/+esm'
+
+  // Same options as examples/build-index.php
+  const options = { fields: ['title', 'text'], storeFields: ['title'] }
+  const json = await (await fetch('search-index.json')).text()
+  const search = MiniSearch.loadJSON(json, options)
+
+  const input = document.getElementById('q')
+  const list = document.getElementById('results')
+  input.addEventListener('input', () => {
+    const results = search.search(input.value, { prefix: true, fuzzy: 0.2, boost: { title: 2 } })
+    list.replaceChildren(...results.map((r) => {
+      const li = document.createElement('li')
+      const a = document.createElement('a')
+      a.href = r.id
+      a.textContent = r.title
+      li.append(a)
+      return li
+    }))
+  })
+</script>
+</html>
